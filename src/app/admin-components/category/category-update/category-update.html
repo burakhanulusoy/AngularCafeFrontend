@@ -1,0 +1,23 @@
+<div class="container mt-4" style="max-width: 500px">
+
+  <h3 class="mb-3">Kategoriyi Düzenle</h3>
+
+  @if (errors().length > 0) {
+    <div class="alert alert-danger">
+      @for (error of errors(); track error) {
+        <div>{{ error }}</div>
+      }
+    </div>
+  }
+
+  <div class="mb-3">
+    <label class="form-label">Kategori Adı</label>
+    <input type="text" class="form-control"
+           [(ngModel)]="category().name"
+           (keyup.enter)="updateCategory()">
+  </div>
+
+  <button class="btn btn-warning" (click)="updateCategory()">Güncelle</button>
+  <a class="btn btn-secondary ms-2" routerLink="/admin/category">Vazgeç</a>
+
+</div>

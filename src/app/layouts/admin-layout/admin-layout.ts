@@ -6,4 +6,10 @@ import { Component } from '@angular/core';
   styleUrl: './admin-layout.css',
   templateUrl: './admin-layout.html',
 })
-export class AdminLayout {}
+export class AdminLayout {
+
+   name:string = "Burak";
+
+
+
+}
