@@ -11,7 +11,9 @@ import { CategoryCreate } from './admin-components/category/category-create/cate
 import { CategoryUpdate } from './admin-components/category/category-update/category-update';
 
 @NgModule({
-  declarations: [App, AdminLayout, Dashboard, CategoryList,
+  declarations: [App, AdminLayout,
+    Dashboard,
+    CategoryList,
     CategoryCreate,
     CategoryUpdate],
   imports: [BrowserModule, AppRoutingModule,FormsModule],

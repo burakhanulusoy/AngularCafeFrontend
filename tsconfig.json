@@ -12,7 +12,15 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "strict": true /*  ! AŞAĞIDA !
+                   ! burda olay şu ts tip güvenli ya bu false olurs kapatıyor yani ilk değer ataama mesela
+                   ? deneme:string; derse yanlış ama bu false yaparsak ilk değer atammza gerek kalmaz
+                   todo unutma bunu
+                   * güzel eklenti:)
+
+
+    */
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
