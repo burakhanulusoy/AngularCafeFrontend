@@ -6,6 +6,9 @@ import { Dashboard } from './admin-components/dashboard/dashboard';
 import { CategoryList } from './admin-components/category/category-list/category-list';
 import { CategoryCreate } from './admin-components/category/category-create/category-create';
 import { CategoryUpdate } from './admin-components/category/category-update/category-update';
+import { HistoryList } from './admin-components/history/history-list/history-list';
+import { HistoryCreate } from './admin-components/history/history-create/history-create';
+import { HistoryUpdate } from './admin-components/history/history-update/history-update';
 
 const routes: Routes = [
 
@@ -18,9 +21,22 @@ const routes: Routes = [
       {path:'category',component:CategoryList},
       {path:'category/create',component:CategoryCreate},
       {path:'category/update/:id',component:CategoryUpdate},
-    ]
+      /*
+          History için url ler
+      */
+       {path:'history',component:HistoryList},
+       {path:'history/create',component:HistoryCreate},
+       {path:'history/update/:id',component:HistoryUpdate}
+
+
+
+    ],
+
 
 },
+
+
+
 
 
 

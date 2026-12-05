@@ -1,0 +1,58 @@
+<div class="container mt-4" style="max-width: 700px">
+
+  <h3 class="mb-3">Tarihi Düzenle</h3>
+
+  <!-- Hata mesajları -->
+  @if (errors().length > 0) {
+    <div class="alert alert-danger">
+      @for (error of errors(); track error) {
+        <div>{{ error }}</div>
+      }
+    </div>
+  }
+
+  <!-- Kuruluş yılı -->
+  <div class="mb-3">
+    <label class="form-label">Kuruluş Yılı</label>
+    <input type="text" class="form-control" [(ngModel)]="history().createdYear">
+  </div>
+
+  <!-- Açıklama -->
+  <div class="mb-3">
+    <label class="form-label">Açıklama</label>
+    <textarea class="form-control" rows="3" [(ngModel)]="history().description"></textarea>
+  </div>
+
+  <!-- Ana açıklama -->
+  <div class="mb-3">
+    <label class="form-label">Ana Açıklama</label>
+    <textarea class="form-control" rows="5" [(ngModel)]="history().mainDescription"></textarea>
+  </div>
+
+  <!-- 2. açıklama -->
+  <div class="mb-3">
+    <label class="form-label">2. Açıklama</label>
+    <textarea class="form-control" rows="3" [(ngModel)]="history().description2"></textarea>
+  </div>
+
+  <!-- Mevcut fotoğraf -->
+  <div class="mb-3">
+    <label class="form-label">Mevcut Fotoğraf</label>
+    <div>
+      @if (currentImageUrl()) {
+        <img [src]="apiBaseUrl + currentImageUrl()" style="width: 200px; border-radius: 6px;">
+      }
+    </div>
+  </div>
+
+  <!-- Yeni fotoğraf -->
+  <div class="mb-3">
+    <label class="form-label">Yeni Fotoğraf (değiştirmek istemiyorsan boş bırak)</label>
+    <input type="file" class="form-control" accept="image/*" (change)="onFileSelected($event)">
+  </div>
+
+  <!-- Butonlar -->
+  <button class="btn btn-warning" (click)="updateHistory()">Güncelle</button>
+  <a class="btn btn-secondary ms-2" routerLink="/admin/history">Vazgeç</a>
+
+</div>

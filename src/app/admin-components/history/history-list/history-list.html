@@ -1,0 +1,46 @@
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Tarihler</h3>
+    <a class="btn btn-primary" routerLink="/admin/history/create">+ Yeni Tarih</a>
+  </div>
+
+  <table class="table table-bordered table-hover align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th style="width: 60px">#</th>
+        <th>Açıklama</th>
+        <th>Tarih</th>
+        <th>Fotoğraf</th>
+        <th>Ana Açıklama</th>
+        <th>2. Açıklama</th>
+        <th style="width: 180px">İşlemler</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (history of histories(); track history.id; let i = $index) {
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ history.description }}</td>
+          <td>{{ history.createdYear }}</td>
+          <td>
+            <img [src]="apiBaseUrl + history.imageUrl"
+                 style="width: 80px; height: 60px; object-fit: cover;">
+          </td>
+          <td>{{ history.mainDescription }}</td>
+          <td>{{ history.description2 }}</td>
+          <td>
+            <a class="btn btn-sm btn-warning" [routerLink]="['/admin/history/update', history.id]">Düzenle</a>
+            <button class="btn btn-sm btn-danger ms-2" (click)="deleteHistory(history)">Sil</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7" class="text-center">Tarih bulunamadı</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+</div>
