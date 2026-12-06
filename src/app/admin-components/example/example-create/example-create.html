@@ -1,0 +1,31 @@
+<div class="container mt-4" style="max-width: 700px">
+
+  <h3 class="mb-3">Yeni Example</h3>
+
+  <!-- Hata mesajları -->
+  @if (errors().length > 0) {
+    <div class="alert alert-danger">
+      @for (error of errors(); track error) {
+        <div>{{ error }}</div>
+      }
+    </div>
+  }
+
+  <!-- Kuruluş yılı -->
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input type="text" class="form-control" placeholder="Örn: HAHAHAH" [(ngModel)]="newExample.name">
+  </div>
+
+
+  <!-- Fotoğraf -->
+  <div class="mb-3">
+    <label class="form-label">Fotoğraf</label>
+    <input type="file" class="form-control" accept="image/*" (change)="onFileSelected($event)">
+  </div>
+
+  <!-- Butonlar -->
+  <button class="btn btn-primary" [disabled]="!newExample.imageFile" (click)="createExample()">Kaydet</button>
+  <a class="btn btn-secondary ms-2" routerLink="/admin/example">Vazgeç</a>
+
+</div>

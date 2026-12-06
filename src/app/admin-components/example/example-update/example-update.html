@@ -1,0 +1,44 @@
+<div class="container mt-4" style="max-width: 700px">
+
+  <h3 class="mb-3">Example Düzenle</h3>
+
+  <!-- Hata mesajları -->
+  @if (errors().length > 0) {
+    <div class="alert alert-danger">
+      @for (error of errors(); track error) {
+        <div>{{ error }}</div>
+      }
+    </div>
+  }
+
+  <!-- Kuruluş yılı -->
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input type="text" class="form-control" [(ngModel)]="example().name">
+  </div>
+
+
+
+
+
+  <!-- Mevcut fotoğraf -->
+  <div class="mb-3">
+    <label class="form-label">Mevcut Fotoğraf</label>
+    <div>
+      @if (currentImageUrl()) {
+        <img [src]="apiBaseUrl + currentImageUrl()" style="width: 200px; border-radius: 6px;">
+      }
+    </div>
+  </div>
+
+  <!-- Yeni fotoğraf -->
+  <div class="mb-3">
+    <label class="form-label">Yeni Fotoğraf (değiştirmek istemiyorsan boş bırak)</label>
+    <input type="file" class="form-control" accept="image/*" (change)="onFileSelected($event)">
+  </div>
+
+  <!-- Butonlar -->
+  <button class="btn btn-warning" (click)="updateExample()">Güncelle</button>
+  <a class="btn btn-secondary ms-2" routerLink="/admin/example">Vazgeç</a>
+
+</div>

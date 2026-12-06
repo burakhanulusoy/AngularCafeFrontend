@@ -12,6 +12,9 @@ import { HistoryUpdate } from './admin-components/history/history-update/history
 import { ProductList } from './admin-components/product/product-list/product-list';
 import { ProductCreate } from './admin-components/product/product-create/product-create';
 import { ProductUpdate } from './admin-components/product/product-update/product-update';
+import { ExampleList } from './admin-components/example/example-list/example-list';
+import { ExampleCreate } from './admin-components/example/example-create/example-create';
+import { ExampleUpdate } from './admin-components/example/example-update/example-update';
 
 const routes: Routes = [
 
@@ -38,7 +41,15 @@ const routes: Routes = [
 
        {path:'product',component:ProductList},
        {path:'product/create',component:ProductCreate},
-       {path:'product/update/:id',component:ProductUpdate}
+       {path:'product/update/:id',component:ProductUpdate},
+
+       /*
+
+      !! example için url ler
+       */
+         {path:'example',component:ExampleList},
+       {path:'example/create',component:ExampleCreate},
+       {path:'example/update/:id',component:ExampleUpdate}
 
 
     ],
