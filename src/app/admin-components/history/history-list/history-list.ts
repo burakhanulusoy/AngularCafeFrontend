@@ -13,7 +13,7 @@ export class HistoryList implements OnInit {
   private historyService=inject(HistoryService);
 
   histories=signal<History[]>([]);
-  private apiBaseUrl = 'https://localhost:7250';
+  protected apiBaseUrl = 'https://localhost:7250';
 
 
   ngOnInit(): void {

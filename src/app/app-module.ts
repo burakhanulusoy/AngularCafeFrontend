@@ -12,6 +12,9 @@ import { CategoryUpdate } from './admin-components/category/category-update/cate
 import { HistoryList } from './admin-components/history/history-list/history-list';
 import { HistoryCreate } from './admin-components/history/history-create/history-create';
 import { HistoryUpdate } from './admin-components/history/history-update/history-update';
+import { ProductList } from './admin-components/product/product-list/product-list';
+import { ProductCreate } from './admin-components/product/product-create/product-create';
+import { ProductUpdate } from './admin-components/product/product-update/product-update';
 
 @NgModule({
   declarations: [
@@ -24,6 +27,9 @@ import { HistoryUpdate } from './admin-components/history/history-update/history
     HistoryList,
     HistoryCreate,
     HistoryUpdate,
+    ProductList,
+    ProductCreate,
+    ProductUpdate,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideHttpClient()],

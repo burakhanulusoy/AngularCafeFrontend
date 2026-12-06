@@ -12,11 +12,13 @@ import { CreateHistory } from '../../../models/history';
 export class HistoryCreate {
 
   private historyService = inject(HistoryService);
+
   private router = inject(Router);
 
   errors = signal<string[]>([]);
 
   newHistory: CreateHistory = {
+
     description: '',
     createdYear: '',
     mainDescription: '',
