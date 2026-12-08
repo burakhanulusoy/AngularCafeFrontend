@@ -18,6 +18,23 @@ import { ProductUpdate } from './admin-components/product/product-update/product
 import { ExampleList } from './admin-components/example/example-list/example-list';
 import { ExampleCreate } from './admin-components/example/example-create/example-create';
 import { ExampleUpdate } from './admin-components/example/example-update/example-update';
+import { BannerList } from './admin-components/banner/banner-list/banner-list';
+import { BannerCreate } from './admin-components/banner/banner-create/banner-create';
+import { BannerUpdate } from './admin-components/banner/banner-update/banner-update';
+import { ContactList } from './admin-components/contact/contact-list/contact-list';
+import { ContactCreate } from './admin-components/contact/contact-create/contact-create';
+import { ContactUpdate } from './admin-components/contact/contact-update/contact-update';
+import { MainLayout } from './layouts/main-layout/main-layout';
+import { Navbar } from './ui-components/navbar/navbar';
+import { Footer } from './ui-components/footer/footer';
+import { Home } from './ui-components/home/home';
+import { Hero } from './ui-components/hero/hero';
+import { ProductShowcase } from './ui-components/product-showcase/product-showcase';
+import { HistorySection } from './ui-components/history-section/history-section';
+import { SafeUrlPipe } from './pipes/safe-url-pipe';
+import { ContactSection } from './ui-components/contact-section/contact-section';
+import { MessageList } from './admin-components/message/message-list/message-list';
+import { MessageUpdate } from './admin-components/message/message-update/message-update';
 
 @NgModule({
   declarations: [
@@ -36,6 +53,23 @@ import { ExampleUpdate } from './admin-components/example/example-update/example
     ExampleList,
     ExampleCreate,
     ExampleUpdate,
+    BannerList,
+    BannerCreate,
+    BannerUpdate,
+    ContactList,
+    ContactCreate,
+    ContactUpdate,
+    MainLayout,
+    Navbar,
+    Footer,
+    Home,
+    Hero,
+    ProductShowcase,
+    HistorySection,
+    SafeUrlPipe,
+    ContactSection,
+    MessageList,
+    MessageUpdate,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideHttpClient()],

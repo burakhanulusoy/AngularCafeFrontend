@@ -15,8 +15,30 @@ import { ProductUpdate } from './admin-components/product/product-update/product
 import { ExampleList } from './admin-components/example/example-list/example-list';
 import { ExampleCreate } from './admin-components/example/example-create/example-create';
 import { ExampleUpdate } from './admin-components/example/example-update/example-update';
+import { BannerList } from './admin-components/banner/banner-list/banner-list';
+import { BannerCreate } from './admin-components/banner/banner-create/banner-create';
+import { BannerUpdate } from './admin-components/banner/banner-update/banner-update';
+import { ContactList } from './admin-components/contact/contact-list/contact-list';
+import { ContactCreate } from './admin-components/contact/contact-create/contact-create';
+import { ContactUpdate } from './admin-components/contact/contact-update/contact-update';
+import { MainLayout } from './layouts/main-layout/main-layout';
+import { Home } from './ui-components/home/home';
+import { MessageList } from './admin-components/message/message-list/message-list';
+import { MessageUpdate } from './admin-components/message/message-update/message-update';
 
 const routes: Routes = [
+
+{
+
+path:'',
+component:MainLayout,
+children:[
+  {path:'',component:Home},
+]
+
+},
+
+
 
 {
     path: 'admin',
@@ -47,17 +69,36 @@ const routes: Routes = [
 
       !! example için url ler
        */
-         {path:'example',component:ExampleList},
+       {path:'example',component:ExampleList},
        {path:'example/create',component:ExampleCreate},
-       {path:'example/update/:id',component:ExampleUpdate}
+       {path:'example/update/:id',component:ExampleUpdate},
 
 
+       /*
+         !!banner için
+       */
+
+       {path:'banner',component:BannerList},
+       {path:'banner/create',component:BannerCreate},
+       {path:'banner/update/:id',component:BannerUpdate},
+       /*
+       ?? CONTACT İÇİN
+       */
+       {path:'contact',component:ContactList},
+       {path:'contact/create',component:ContactCreate},
+       {path:'contact/update/:id',component:ContactUpdate},
+
+       { path: 'messages', component: MessageList },
+{ path: 'messages/update/:id', component: MessageUpdate },
     ],
 
 
 },
 
 
+{
+path:'**',redirectTo:''
+},
 
 
 
@@ -65,7 +106,10 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, {
+    anchorScrolling: 'enabled',
+    scrollPositionRestoration: 'enabled'
+  })],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

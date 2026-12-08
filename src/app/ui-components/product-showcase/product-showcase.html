@@ -1,0 +1,90 @@
+<section id="urunler" class="scroll-mt-16 w-full bg-surface py-space-xl lg:py-24">
+  <div class="max-w-7xl mx-auto px-margin">
+
+    <!-- ===== BAŞLIK VE SEKMELER ===== -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter mb-space-xl">
+
+      <div class="space-y-space-sm max-w-2xl">
+        <span class="font-label-md text-label-md uppercase text-secondary block">01 / Seçkilerimiz</span>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface m-0">Kategorilere Göre Ürünlerimiz</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant m-0">
+          Espresso barımızdan taze demlemelere, evinizdeki sabah ritüeli için çekirdek kahvelere kadar özenle hazırlanmış koleksiyonumuz.
+        </p>
+      </div>
+
+      <!-- Kategori sekmeleri -->
+      <div class="flex flex-wrap items-center gap-space-sm">
+
+        <!-- "Tümü" (sabit) -->
+        <button type="button"
+                (click)="selectCategory(null)"
+                class="px-space-md py-space-sm rounded-full font-label-lg text-label-lg border-0 transition-all duration-200 cursor-pointer"
+                [class]="selectedCategoryId() === null ? activeTabClass : passiveTabClass">
+          Tümü
+        </button>
+
+        <!-- Kategoriler (sadece içinde ürün olanlar) -->
+        @for (category of tabs(); track category.id) {
+          <button type="button"
+                  (click)="selectCategory(category.id)"
+                  class="px-space-md py-space-sm rounded-full font-label-lg text-label-lg border-0 transition-all duration-200 cursor-pointer"
+                  [class]="selectedCategoryId() === category.id ? activeTabClass : passiveTabClass">
+            {{ category.name }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- ===== ÜRÜN KARTLARI ===== -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+
+      @if (isLoading()) {
+        <!-- Yükleniyor: 3 gri kart -->
+        @for (i of [1, 2, 3]; track i) {
+          <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm animate-pulse">
+            <div class="h-64 rounded-lg bg-surface-container mb-space-md"></div>
+            <div class="h-6 w-2/3 rounded bg-surface-container mb-space-sm"></div>
+            <div class="h-4 w-full rounded bg-surface-container"></div>
+          </div>
+        }
+      } @else {
+
+        @for (product of visibleProducts(); track product.id) {
+          <article class="group bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+            <div>
+              <!-- Resim ve kategori etiketi -->
+              <div class="relative rounded-lg overflow-hidden mb-space-md bg-surface-container-low">
+                <img [src]="apiBaseUrl + product.imageUrl"
+                     [alt]="product.name"
+                     loading="lazy"
+                     class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                <span class="absolute top-3 left-3 px-space-md py-space-xs rounded-full bg-surface-container-lowest/90 backdrop-blur-sm font-label-sm text-label-sm text-primary">
+                  {{ product.categoryName }}
+                </span>
+              </div>
+
+              <!-- Ad ve fiyat -->
+              <div class="flex items-start justify-between gap-space-sm mb-space-xs">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface m-0">{{ product.name }}</h3>
+                <span class="font-title-lg text-title-lg text-secondary shrink-0">
+                  {{ product.price | currency:'TRY':'symbol-narrow':'1.0-2' }}
+                </span>
+              </div>
+
+              <!-- Açıklama -->
+              <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+                {{ product.description }}
+              </p>
+            </div>
+          </article>
+        } @empty {
+          <div class="col-span-full text-center py-space-xl text-on-surface-variant font-body-md text-body-md">
+            Bu kategoride henüz ürün bulunmuyor.
+          </div>
+        }
+
+      }
+    </div>
+
+  </div>
+</section>

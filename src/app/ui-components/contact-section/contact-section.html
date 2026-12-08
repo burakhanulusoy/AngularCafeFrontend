@@ -1,0 +1,142 @@
+<section id="iletisim" class="scroll-mt-16 bg-surface py-20 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Başlık -->
+    <div class="text-center mb-12">
+      <p class="text-secondary uppercase tracking-widest text-sm font-semibold mb-2">İletişim</p>
+      <h2 class="font-[Playfair_Display] text-4xl text-primary">Bize Ulaşın</h2>
+      <p class="text-on-surface-variant mt-3">Soru, öneri ya da rezervasyon için bize yazabilirsiniz.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+      <!-- ============ SOL: İLETİŞİM BİLGİLERİ ============ -->
+      <div>
+        @if (isLoading()) {
+          <!-- Yükleniyor iskeleti -->
+          <div class="space-y-4 animate-pulse">
+            <div class="h-6 bg-surface-container-high rounded w-3/4"></div>
+            <div class="h-6 bg-surface-container-high rounded w-1/2"></div>
+            <div class="h-6 bg-surface-container-high rounded w-2/3"></div>
+            <div class="h-64 bg-surface-container-high rounded-xl"></div>
+          </div>
+        } @else {
+          @if (contact(); as contact) {
+            <ul class="space-y-5 mb-8 list-none p-0">
+              <li class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-secondary">location_on</span>
+                <span class="text-on-surface">{{ contact.address }}</span>
+              </li>
+
+              <li class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-secondary">call</span>
+                <a [href]="'tel:' + contact.phoneNumber" class="text-on-surface no-underline hover:text-secondary"> <!-- ← DEĞİŞTİ -->
+                  {{ contact.phoneNumber }} <!-- ← DEĞİŞTİ -->
+                </a>
+              </li>
+
+              <li class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-secondary">mail</span>
+                <a [href]="'mailto:' + contact.email" class="text-on-surface no-underline hover:text-secondary">
+                  {{ contact.email }}
+                </a>
+              </li>
+
+              @if (contact.startingHour && contact.closingHour) { <!-- ← DEĞİŞTİ -->
+                <li class="flex items-start gap-4">
+                  <span class="material-symbols-outlined text-secondary">schedule</span>
+                  <span class="text-on-surface">
+                    Her gün {{ contact.startingHour | slice:0:5 }} – {{ contact.closingHour | slice:0:5 }} <!-- ← DEĞİŞTİ -->
+                  </span>
+                </li>
+              }
+            </ul>
+
+            @if (contact.mapUrl) {
+              <div class="rounded-xl overflow-hidden shadow-md">
+                <iframe
+                  [src]="contact.mapUrl | safeUrl"
+                  class="w-full h-72 border-0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="Kavra Kahve konumu">
+                </iframe>
+              </div>
+            }
+          } @else {
+            <p class="text-on-surface-variant">İletişim bilgileri yakında eklenecek.</p>
+          }
+        }
+      </div>
+
+      <!-- ============ SAĞ: MESAJ FORMU ============ -->
+      <div class="bg-surface-container-low rounded-2xl p-8 shadow-sm">
+        <h3 class="font-[Playfair_Display] text-2xl text-primary mb-6">Mesaj Gönderin</h3>
+
+        <form (ngSubmit)="sendMessage()" class="space-y-5">
+
+          <div>
+            <label for="name" class="block text-sm font-semibold text-on-surface mb-1">Ad Soyad</label>
+            <input id="name" name="name" type="text"
+                   [(ngModel)]="newMessage.name"
+                   class="w-full rounded-lg border border-outline-variant bg-surface px-4 py-3 outline-none focus:ring-2 focus:ring-secondary">
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-semibold text-on-surface mb-1">E-posta</label>
+            <input id="email" name="email" type="email"
+                   [(ngModel)]="newMessage.email"
+                   class="w-full rounded-lg border border-outline-variant bg-surface px-4 py-3 outline-none focus:ring-2 focus:ring-secondary">
+          </div>
+
+          <div>
+            <label for="subject" class="block text-sm font-semibold text-on-surface mb-1">Konu</label>
+            <input id="subject" name="subject" type="text"
+                   [(ngModel)]="newMessage.subject"
+                   class="w-full rounded-lg border border-outline-variant bg-surface px-4 py-3 outline-none focus:ring-2 focus:ring-secondary">
+          </div>
+
+          <div>
+            <label for="content" class="block text-sm font-semibold text-on-surface mb-1">Mesajınız</label>
+            <textarea id="content" name="content" rows="5"
+                      [(ngModel)]="newMessage.content"
+                      class="w-full rounded-lg border border-outline-variant bg-surface px-4 py-3 outline-none resize-none focus:ring-2 focus:ring-secondary"></textarea>
+          </div>
+
+          <!-- Hata mesajları -->
+          @if (errors().length > 0) {
+            <div class="rounded-lg bg-red-50 border border-red-200 p-4">
+              <ul class="list-disc pl-5 m-0 space-y-1 text-sm text-red-700">
+                @for (error of errors(); track $index) {
+                  <li>{{ error }}</li>
+                }
+              </ul>
+            </div>
+          }
+
+          <!-- Başarı mesajı -->
+          @if (isSent()) {
+            <div class="rounded-lg bg-green-50 border border-green-200 p-4 flex items-center gap-2 text-sm text-green-700">
+              <span class="material-symbols-outlined">check_circle</span>
+              Mesajınız bize ulaştı. En kısa sürede dönüş yapacağız.
+            </div>
+          }
+
+          <button type="submit"
+                  [disabled]="isSending()"
+                  class="w-full flex items-center justify-center gap-2 rounded-lg bg-primary text-on-primary py-3 font-semibold transition hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed">
+            @if (isSending()) {
+              <span class="material-symbols-outlined animate-spin">progress_activity</span>
+              Gönderiliyor...
+            } @else {
+              <span class="material-symbols-outlined">send</span>
+              Gönder
+            }
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>

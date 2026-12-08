@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Service,inject } from '@angular/core';
 import { BaseResult } from '../models/base-result';
-import { Category,CreateCategory, UpdateCategory } from '../models/category';
+import { Category,CategoryWithProducts,CreateCategory, UpdateCategory } from '../models/category';
 
 
 
@@ -36,7 +36,9 @@ export class CategoryService {
   {
     return this.httpClient.delete<BaseResult<object>>(`${this.apiUrl}/${id}`);
   }
-
+  getCategoriesWithProducts() {
+  return this.httpClient.get<BaseResult<CategoryWithProducts[]>>(`${this.apiUrl}/with-products`);
+   }
 
 
 

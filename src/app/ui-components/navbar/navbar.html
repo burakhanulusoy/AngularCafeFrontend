@@ -1,0 +1,27 @@
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-xl border-b border-outline-variant/40">
+  <div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between gap-gutter">
+
+    <!-- Logo -->
+    <a routerLink="/" fragment="hero" class="flex items-center gap-space-sm shrink-0 no-underline">
+      <span class="material-symbols-outlined text-primary">coffee</span>
+      <span class="font-headline-sm text-headline-sm text-primary tracking-tight">Kavra Kahve</span>
+    </a>
+
+    <!-- Menü -->
+    <nav class="hidden md:flex items-center gap-space-lg">
+      @for (link of links; track link.fragment) {
+        <a routerLink="/" [fragment]="link.fragment"
+           class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors no-underline">
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+
+    <!-- Sağdaki buton -->
+    <a routerLink="/" fragment="urunler"
+       class="bg-primary text-on-primary hover:bg-primary-container px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-colors no-underline">
+      Sipariş Ver
+    </a>
+
+  </div>
+</header>

@@ -1,0 +1,40 @@
+<div class="container mt-4" style="max-width: 700px">
+
+  <h3 class="mb-3">Yeni Banner</h3>
+
+  <!-- Hata mesajları -->
+  @if (errors().length > 0) {
+    <div class="alert alert-danger">
+      @for (error of errors(); track error) {
+        <div>{{ error }}</div>
+      }
+    </div>
+  }
+
+  <!-- Kuruluş yılı -->
+  <div class="mb-3">
+    <label class="form-label">Başlık</label>
+    <input type="text" class="form-control" placeholder="Örn: 2015" [(ngModel)]="newBanner.title">
+  </div>
+
+  <!-- Açıklama -->
+  <div class="mb-3">
+    <label class="form-label">Açıklama</label>
+    <textarea class="form-control" rows="3" [(ngModel)]="newBanner.description"></textarea>
+  </div>
+
+
+
+
+
+  <!-- Fotoğraf -->
+  <div class="mb-3">
+    <label class="form-label">Fotoğraf</label>
+    <input type="file" class="form-control" accept="image/*" (change)="onFileSelected($event)">
+  </div>
+
+  <!-- Butonlar -->
+  <button class="btn btn-primary" [disabled]="!newBanner.imageFile" (click)="createBanner()">Kaydet</button>
+  <a class="btn btn-secondary ms-2" routerLink="/admin/history">Vazgeç</a>
+
+</div>

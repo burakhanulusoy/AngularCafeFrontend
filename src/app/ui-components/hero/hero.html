@@ -1,0 +1,90 @@
+<section id="hero" class="scroll-mt-16 relative w-full bg-surface-container-lowest overflow-hidden">
+  <div class="max-w-7xl mx-auto px-margin py-space-xl lg:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+
+      <!-- ===== SOL: YAZILAR ===== -->
+      <div class="lg:col-span-6 flex flex-col items-start space-y-space-lg min-w-0">
+
+        <!-- Rozet (sabit) -->
+        <div class="inline-flex items-center gap-space-sm px-space-md py-space-xs rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span>Kadıköy, İstanbul • 2016'dan Beri</span>
+        </div>
+
+        @if (banner(); as banner) {
+          <!-- Başlık ve açıklama: backend'den -->
+          <h1 class="font-display-lg text-display-lg text-on-surface m-0">
+            {{ banner.title }}
+          </h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl m-0">
+            {{ banner.description }}
+          </p>
+        } @else {
+          <!-- Veri gelene kadar gri kutular (yükleniyor görünümü) -->
+          <div class="w-full space-y-space-md animate-pulse">
+            <div class="h-14 w-4/5 rounded-lg bg-surface-container"></div>
+            <div class="h-5 w-full rounded bg-surface-container"></div>
+            <div class="h-5 w-2/3 rounded bg-surface-container"></div>
+          </div>
+        }
+
+        <!-- Butonlar (sabit) -->
+        <div class="flex flex-wrap items-center gap-space-md pt-space-sm">
+          <a routerLink="/" fragment="urunler"
+             class="inline-flex items-center gap-space-sm bg-primary text-on-primary hover:bg-primary-container px-space-lg py-space-md rounded-lg font-label-lg text-label-lg shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 no-underline">
+            <span>Ürünleri Keşfet</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+          </a>
+          <a routerLink="/" fragment="tarihimiz"
+             class="inline-flex items-center gap-space-sm px-space-lg py-space-md rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors no-underline">
+            <span>Hikayemiz</span>
+            <span class="material-symbols-outlined text-[18px]">east</span>
+          </a>
+        </div>
+
+        <!-- Rakamlar (sabit) -->
+        <div class="w-full pt-space-lg grid grid-cols-3 gap-gutter">
+          <div class="flex flex-col">
+            <span class="font-headline-md text-headline-md text-primary">%100</span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant">Arabica & İzlenebilir</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline-md text-headline-md text-primary">86+</span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant">SCA Tadım Puanı</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline-md text-headline-md text-primary">48s</span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant">Kavurma Sonrası Teslim</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ===== SAĞ: RESİM ===== -->
+      <div class="lg:col-span-6 relative">
+        <div class="relative rounded-xl overflow-hidden shadow-xl bg-surface-container-low h-[480px] lg:h-[580px]">
+          @if (banner(); as banner) {
+            <img [src]="apiBaseUrl + banner.imageUrl"
+                 [alt]="banner.title"
+                 class="w-full h-full object-cover">
+          } @else {
+            <div class="w-full h-full animate-pulse bg-surface-container"></div>
+          }
+          <div class="absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Üstüne binen kutu (sabit) -->
+        <div class="absolute -bottom-4 left-6 lg:-left-8 bg-surface-container-lowest/95 backdrop-blur-md px-space-lg py-space-md rounded-xl shadow-xl flex items-center gap-space-md">
+          <div class="w-11 h-11 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shrink-0">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label-lg text-label-lg text-on-surface">Taze Kavrulmuş • Haftalık</span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant truncate">Her Salı ve Cuma küçük parti kavrum</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+<div class="container mt-4" style="max-width: 700px">
+
+  <h3 class="mb-3">İletişim Bilgisini Düzenle</h3>
+
+  <!-- Hata mesajları -->
+  @if (errors().length > 0) {
+    <div class="alert alert-danger">
+      @for (error of errors(); track error) {
+        <div>{{ error }}</div>
+      }
+    </div>
+  }
+
+  <!-- Adres -->
+  <div class="mb-3">
+    <label class="form-label">Adres</label>
+    <textarea class="form-control" rows="2" [(ngModel)]="contact().address"></textarea>
+  </div>
+
+  <!-- Telefon ve e-posta yan yana -->
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Telefon</label>
+      <input type="tel" class="form-control" [(ngModel)]="contact().phoneNumber">
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">E-posta</label>
+      <input type="email" class="form-control" [(ngModel)]="contact().email">
+    </div>
+  </div>
+
+  <!-- Saatler yan yana -->
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Açılış Saati</label>
+      <input type="time" class="form-control" [(ngModel)]="contact().startingHour">
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Kapanış Saati</label>
+      <input type="time" class="form-control" [(ngModel)]="contact().closingHour">
+    </div>
+  </div>
+
+  <!-- Harita linki -->
+  <div class="mb-3">
+    <label class="form-label">Harita Linki (isteğe bağlı)</label>
+    <input type="url" class="form-control" [(ngModel)]="contact().mapUrl">
+  </div>
+
+  <!-- Butonlar: saatler boşsa Güncelle tıklanamaz -->
+  <button class="btn btn-warning"
+          [disabled]="!contact().startingHour || !contact().closingHour"
+          (click)="updateContact()">Güncelle</button>
+  <a class="btn btn-secondary ms-2" routerLink="/admin/contact">Vazgeç</a>
+
+</div>

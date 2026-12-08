@@ -1,0 +1,51 @@
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>İletişim Bilgileri</h3>
+    <a class="btn btn-primary" routerLink="/admin/contact/create">+ Yeni İletişim</a>
+  </div>
+
+  <table class="table table-bordered table-hover align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th style="width: 60px">#</th>
+        <th>Adres</th>
+        <th>Telefon</th>
+        <th>E-posta</th>
+        <th>Çalışma Saatleri</th>
+        <th>Harita</th>
+        <th style="width: 180px">İşlemler</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (contact of contacts(); track contact.id; let i = $index) {
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ contact.address }}</td>
+          <td>{{ contact.phoneNumber }}</td>
+          <td>{{ contact.email }}</td>
+          <td>{{ contact.startingHour | slice:0:5 }} - {{ contact.closingHour | slice:0:5 }}</td>
+          <td>
+            @if (contact.mapUrl) {
+              <a [href]="contact.mapUrl" target="_blank" class="btn btn-sm btn-outline-primary">
+                Haritada Gör
+              </a>
+            } @else {
+              <span class="text-muted">-</span>
+            }
+          </td>
+          <td>
+            <a class="btn btn-sm btn-warning" [routerLink]="['/admin/contact/update', contact.id]">Düzenle</a>
+            <button class="btn btn-sm btn-danger ms-2" (click)="deleteContact(contact)">Sil</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7" class="text-center">İletişim bilgisi bulunamadı</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+</div>

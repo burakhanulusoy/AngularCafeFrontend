@@ -1,8 +1,157 @@
+/* =====================================================================
+   GLOBAL STİLLER
+   1) Bootstrap  → admin paneli bunu kullanıyor
+   2) Tailwind   → kullanıcı arayüzü (UI) bunu kullanıyor
+   3) @theme     → tasarımın renk, yazı tipi ve boşluk değerleri
+   ===================================================================== */
+
+/* 1) Bootstrap (admin paneli) */
 @import 'bootstrap/dist/css/bootstrap.min.css';
 
+/* 2) Tailwind (kullanıcı arayüzü)
+   "important": Tailwind sınıfları Bootstrap ile çakışırsa Tailwind kazansın.
+   Örn: Bootstrap bütün <a> etiketlerini mavi yapıyor; Tailwind'in text-primary
+   sınıfı bunu ezebilsin diye gerekli. */
+@import "tailwindcss" important;
 
+/* 3) Tasarım değerleri: tasarımdaki tailwind.config'in Tailwind v4 karşılığı.
+   Buradaki her değişken bir sınıf üretir:
+   --color-primary      → bg-primary, text-primary, border-primary ...
+   --spacing-gutter     → gap-gutter, px-gutter ...
+   --text-display-lg    → text-display-lg (boyut + satır yüksekliği + kalınlık) */
+@theme {
+  /* Renkler */
+  --color-background: #fff8f6;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-inverse-on-surface: #feede6;
+  --color-inverse-primary: #eabcb8;
+  --color-inverse-surface: #382e2a;
+  --color-on-background: #221a16;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #bd928f;
+  --color-on-primary-fixed: #2e1413;
+  --color-on-primary-fixed-variant: #5f3e3c;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #783d1a;
+  --color-on-secondary-fixed: #341100;
+  --color-on-secondary-fixed-variant: #713714;
+  --color-on-surface: #221a16;
+  --color-on-surface-variant: #504443;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #86a394;
+  --color-on-tertiary-fixed: #052016;
+  --color-on-tertiary-fixed-variant: #324c40;
+  --color-outline: #827472;
+  --color-outline-variant: #d4c3c1;
+  --color-primary: #321716;
+  --color-primary-container: #4a2c2a;
+  --color-primary-fixed: #ffdad7;
+  --color-primary-fixed-dim: #eabcb8;
+  --color-secondary: #8e4d2a;
+  --color-secondary-container: #feaa7f;
+  --color-secondary-fixed: #ffdbcb;
+  --color-secondary-fixed-dim: #ffb691;
+  --color-surface: #fff8f6;
+  --color-surface-bright: #fff8f6;
+  --color-surface-container: #fbeae3;
+  --color-surface-container-high: #f6e5de;
+  --color-surface-container-highest: #f0dfd8;
+  --color-surface-container-low: #fff1eb;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-dim: #e7d7d0;
+  --color-surface-tint: #795553;
+  --color-surface-variant: #f0dfd8;
+  --color-tertiary: #082319;
+  --color-tertiary-container: #1f392e;
+  --color-tertiary-fixed: #cbe9d9;
+  --color-tertiary-fixed-dim: #b0cdbe;
 
+  /* Boşluklar */
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-xl: 2.5rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-margin: 2rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-md: 1rem;
 
+  /* Köşe yuvarlaklıkları */
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
 
+  /* Yazı tipleri */
+  --font-body-md: "Plus Jakarta Sans", sans-serif;
+  --font-label-md: "Plus Jakarta Sans", sans-serif;
+  --font-label-lg: "Plus Jakarta Sans", sans-serif;
+  --font-headline-lg-mobile: "Playfair Display", serif;
+  --font-body-sm: "Plus Jakarta Sans", sans-serif;
+  --font-headline-md: "Playfair Display", serif;
+  --font-body-lg: "Plus Jakarta Sans", sans-serif;
+  --font-title-md: "Plus Jakarta Sans", sans-serif;
+  --font-title-lg: "Plus Jakarta Sans", sans-serif;
+  --font-display-lg: "Playfair Display", serif;
+  --font-display-lg-mobile: "Playfair Display", serif;
+  --font-headline-lg: "Playfair Display", serif;
+  --font-headline-sm: "Playfair Display", serif;
+  --font-label-sm: "Plus Jakarta Sans", sans-serif;
 
+  /* Yazı boyutları */
+  --text-body-md: 16px;
+  --text-body-md--line-height: 26px;
+  --text-body-md--font-weight: 400;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--font-weight: 600;
+  --text-label-md--letter-spacing: 0.04em;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+  --text-label-lg--letter-spacing: 0.02em;
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 36px;
+  --text-headline-lg-mobile--font-weight: 500;
+  --text-headline-lg-mobile--letter-spacing: -0.01em;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 22px;
+  --text-body-sm--font-weight: 400;
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 36px;
+  --text-headline-md--font-weight: 500;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--font-weight: 400;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 600;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--font-weight: 600;
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 64px;
+  --text-display-lg--font-weight: 500;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg-mobile: 36px;
+  --text-display-lg-mobile--line-height: 44px;
+  --text-display-lg-mobile--font-weight: 500;
+  --text-display-lg-mobile--letter-spacing: -0.02em;
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 48px;
+  --text-headline-lg--font-weight: 500;
+  --text-headline-lg--letter-spacing: -0.015em;
+  --text-headline-sm: 22px;
+  --text-headline-sm--line-height: 30px;
+  --text-headline-sm--font-weight: 500;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--font-weight: 600;
+  --text-label-sm--letter-spacing: 0.06em;
+}
 
+/* Menüdeki linklere tıklayınca sayfa yumuşak kaysın */
+html {
+  scroll-behavior: smooth;
+}
